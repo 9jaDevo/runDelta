@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="runDelta">
+  <rect width="128" height="128" rx="28" fill="#151d36"/>
+  <path d="M22 96L64 25l42 71H22Z" fill="none" stroke="#89e6c6" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M53 76l11-18 11 18Z" fill="#aba8ff"/>
+</svg>

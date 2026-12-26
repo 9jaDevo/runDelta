@@ -1,0 +1,39 @@
+name: Bug report
+description: Report an unexpected result or failure in runDelta.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data and remove private paths, arguments and credentials.
+        For vulnerabilities, follow SECURITY.md instead of posting details here.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your OS, shell, Python version and runDelta version or commit.
+      placeholder: Windows 11, PowerShell, Python 3.13, runDelta 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Include the commands, sample input and any setup needed in a fresh directory.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Actual behavior
+      description: Include relevant exit codes and sanitized output.
+    validations:
+      required: true

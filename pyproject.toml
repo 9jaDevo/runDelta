@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rundelta-cli"
+version = "0.1.0"
+description = "Compare command performance, output, files and experiment metrics locally."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9"]
+
+[project.scripts]
+rundelta = "rundelta.cli:main"
+
+[tool.setuptools]
+packages = ["rundelta"]
+
+[tool.setuptools.package-data]
+rundelta = ["report.html"]

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 232" width="1080" height="232" role="img" aria-labelledby="title">
+  <title id="title">runDelta — Compare two runs. See what changed.</title>
+  <rect width="1080" height="232" rx="20" fill="#151d36"/>
+  <g transform="translate(28 27)">
+    <path d="M22 96L64 25l42 71H22Z" fill="none" stroke="#89e6c6" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M53 76l11-18 11 18Z" fill="#aba8ff"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="159" y="121" font-size="80" font-weight="bold" letter-spacing="-3" fill="#fff">runDelta</text>
+    <text x="54" y="182" font-size="27" fill="#d6def4">Compare two runs. See what changed.</text>
+  </g>
+  <path d="M634 45v143m90-143v143m90-143v143m90-143v143m90-143v143" stroke="#35415c" stroke-dasharray="3 5"/>
+  <g stroke-width="13" stroke-linecap="round" fill="none">
+    <path d="M634 55h356m-356 49h190m-190 49h268" stroke="#aba8ff"/>
+    <path d="M634 76h200m-200 49h284m-284 49h144" stroke="#89e6c6"/>
+  </g>
+</svg>
