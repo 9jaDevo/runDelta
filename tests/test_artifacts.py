@@ -2,6 +2,7 @@ import os
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from rundelta.artifacts import snapshot, validate
 from rundelta.compare import changes
@@ -38,6 +39,14 @@ class ArtifactTest(unittest.TestCase):
         self.assertIn('"score": 2', diff[2].detail)
         self.assertIn('+["2"]', diff[3].detail)
         self.assertIn("32 KiB", diff[4].detail)
+
+    def test_project_root_alias(self):
+        # Model a cwd spelling that differs from the resolved project root.
+        alias = Path.cwd() / "out" / ".."
+        with patch.object(Path, "cwd", return_value=alias):
+            self.assertEqual(validate("out/results.csv"), "out/results.csv")
+            with self.assertRaises(ValueError):
+                validate("../outside.csv")
 
     def test_validation(self):
         for path in ("../private", ".git/config", ".rundelta", ".", str(Path.cwd())):

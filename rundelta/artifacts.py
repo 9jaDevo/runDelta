@@ -28,7 +28,8 @@ def validate(value):
         raise ValueError(f"Internal paths cannot be watched: {value}")
     if any(linked(part) for part in (path, *path.parents)):
         raise ValueError(f"Linked paths cannot be watched: {value}")
-    if not path.resolve().is_relative_to(Path.cwd()):
+    # Windows may give cwd as an 8.3 alias while resolve() expands file paths.
+    if not path.resolve().is_relative_to(Path.cwd().resolve()):
         raise ValueError(f"Path outside project: {value}")
     return path.as_posix()
 
