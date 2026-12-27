@@ -1,38 +1,64 @@
 # ![runDelta](assets/banner.svg)
 
-[Quick start](#try-it-with-the-included-example) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[![Tests on main](https://github.com/adityaprasad-01/runDelta/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/adityaprasad-01/runDelta/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3868a6?logo=python&logoColor=white)](pyproject.toml)
+[![Windows, macOS and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-5651b4)](.github/workflows/tests.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-147c67)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-147c67)](CONTRIBUTING.md)
 
-**See what changed when your program ran.** Record a working command, edit the code and compare the next execution against the original. runDelta displays timing, sampled CPU and memory, command output, selected files and custom metrics together.
+**Did your code get faster? Did the output change?** Record a command, edit your code and run it again. runDelta compares time, memory, terminal output, files and custom metrics in your terminal or an offline HTML report.
+
+[Quick start](#try-it-with-the-included-example) · [Commands](#everyday-workflow) · [Automated checks](#automated-checks) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview.png">
+  <img src="docs/demo.gif" alt="runDelta records a baseline, compares a second implementation and shows that both produced identical CSV files. Wall time fell from 0.558 to 0.168 seconds in this run." width="100%">
+</picture>
+
+The [orders demo](examples/orders.py) counts 120,000 orders for 300 customers. Switching to Python's `Counter` cut the work from **300 passes to one**. The progress message changed, but `totals.csv` matched byte for byte. Timings reflect a single run on one machine.
+
+<details>
+<summary>View the HTML report screenshot</summary>
+
+![runDelta report with before-and-after measurements and the stdout diff](docs/preview.png)
+
+</details>
+
+## Try it with the included example
+
+Use Python 3.10 or newer. Clone the repository and open its directory.
+
+```sh
+git clone https://github.com/adityaprasad-01/runDelta.git
+cd runDelta
+```
+
+If you want an isolated environment, run `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash.
+
+**Install runDelta and record the baseline.** The first version scans the full order list once per customer.
+
+```sh
+python -m pip install .
+rundelta record --name orders --watch demo-output --metrics demo-output/metrics.json -- python examples/orders.py before
+```
+
+**Compare the single-pass version.** The named baseline keeps the same watch list and metrics for each comparison.
+
+```sh
+rundelta compare --name orders --html report.html -- python examples/orders.py after
+```
+
+Open `report.html` in your browser. Expand `stdout` and `metrics.json` to inspect the changes. Only changed files appear in the list, so you should see no entry for `totals.csv`.
+
+## Everyday workflow
+
+To check a refactor, record the current version of your own command. After editing the code, use `compare` to rerun it with the same arguments.
 
 ```sh
 rundelta record -- python train.py
 # Edit train.py
 rundelta compare --html report.html
 ```
-
-![runDelta comparing two order-processing algorithms](docs/preview.png)
-
-## Try it with the included example
-
-Use Python 3.10 or newer. From this repository, install into a virtual environment.
-
-```sh
-python -m venv .venv
-```
-
-Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Then run these commands.
-
-```sh
-python -m pip install .
-rundelta record --name orders --watch demo-output --metrics demo-output/metrics.json -- python examples/orders.py before
-rundelta compare --name orders --html report.html -- python examples/orders.py after
-```
-
-Open `report.html` in a browser. The first implementation scans the order list once per customer. The second counts all 120,000 orders in one pass. Check that `passes` fell from 300 to 1 and `totals.csv` is absent from the list of changes. The CSV should be byte-for-byte identical. Actual timings vary by machine and run.
-
-The HTML works offline. Use the filter to search file names or diff text and expand a change to see the lines involved.
-
-## Everyday workflow
 
 | Command | Effect |
 | --- | --- |
