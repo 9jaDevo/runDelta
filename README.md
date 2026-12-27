@@ -1,6 +1,8 @@
 # ![runDelta](assets/banner.svg)
 
 [![Tests on main](https://github.com/adityaprasad-01/runDelta/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/adityaprasad-01/runDelta/actions/workflows/tests.yml)
+[![PyPI version](https://img.shields.io/pypi/v/rundelta-cli)](https://pypi.org/project/rundelta-cli/)
+[![Download from PyPI](https://img.shields.io/badge/download-PyPI-147c67)](https://pypi.org/project/rundelta-cli/#files)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3868a6?logo=python&logoColor=white)](pyproject.toml)
 [![Windows, macOS and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-5651b4)](.github/workflows/tests.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-147c67)](LICENSE)
@@ -8,7 +10,24 @@
 
 **Did your code get faster? Did the output change?** Record a command, edit your code and run it again. runDelta compares time, memory, terminal output, files and custom metrics in your terminal or an offline HTML report.
 
-[Quick start](#try-it-with-the-included-example) · [Commands](#everyday-workflow) · [Automated checks](#automated-checks) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+Install [`rundelta-cli` from PyPI](https://pypi.org/project/rundelta-cli/) with Python 3.10 or newer.
+
+```sh
+python -m pip install rundelta-cli
+```
+
+## Quick start
+
+Try a comparison in an empty directory. These two commands use only Python and runDelta.
+
+```sh
+rundelta record -- python -c "print(1)"
+rundelta compare --html report.html -- python -c "print(2)"
+```
+
+Open `report.html` to see the change from `1` to `2` in standard output. Run `rundelta --help` for all commands.
+
+[Orders demo](#try-it-with-the-included-example) · [Commands](#everyday-workflow) · [Automated checks](#automated-checks) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview.png">
@@ -26,19 +45,16 @@ The [orders demo](examples/orders.py) counts 120,000 orders for 300 customers. S
 
 ## Try it with the included example
 
-Use Python 3.10 or newer. Clone the repository and open its directory.
+To reproduce the animation, clone the repository for the example script. Use the same environment where you installed runDelta.
 
 ```sh
 git clone https://github.com/adityaprasad-01/runDelta.git
 cd runDelta
 ```
 
-If you want an isolated environment, run `python -m venv .venv`. Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash.
-
-**Install runDelta and record the baseline.** The first version scans the full order list once per customer.
+**Record the baseline.** The first version scans the full order list once per customer.
 
 ```sh
-python -m pip install .
 rundelta record --name orders --watch demo-output --metrics demo-output/metrics.json -- python examples/orders.py before
 ```
 
@@ -112,6 +128,8 @@ runDelta stores SQLite history in `.rundelta/` under the current directory. The 
 - Each run is one observation. Repeat measurements under similar conditions before drawing performance conclusions. Prefer noninteractive commands that wait for their children to finish.
 
 ## Development
+
+To work on the source code, run these commands from the repository root in a separate virtual environment.
 
 ```sh
 python -m pip install -e .
