@@ -8,3 +8,4 @@ dist/
 .coverage
 demo-output/
 /report.html
+/summary.md

@@ -4,13 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rundelta-cli"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compare command performance, output, files and experiment metrics locally."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["psutil>=5.9"]
+
+[project.urls]
+Repository = "https://github.com/adityaprasad-01/runDelta"
+Issues = "https://github.com/adityaprasad-01/runDelta/issues"
+Changelog = "https://github.com/adityaprasad-01/runDelta/blob/main/CHANGELOG.md"
 
 [project.scripts]
 rundelta = "rundelta.cli:main"

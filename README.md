@@ -1,19 +1,20 @@
-# ![runDelta](assets/banner.svg)
+# ![runDelta](https://raw.githubusercontent.com/adityaprasad-01/runDelta/main/assets/banner.svg)
 
 [![Tests on main](https://github.com/adityaprasad-01/runDelta/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/adityaprasad-01/runDelta/actions/workflows/tests.yml)
 [![PyPI version](https://img.shields.io/pypi/v/rundelta-cli)](https://pypi.org/project/rundelta-cli/)
 [![Download from PyPI](https://img.shields.io/badge/download-PyPI-147c67)](https://pypi.org/project/rundelta-cli/#files)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3868a6?logo=python&logoColor=white)](pyproject.toml)
-[![Windows, macOS and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-5651b4)](.github/workflows/tests.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-147c67)](LICENSE)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-147c67)](CONTRIBUTING.md)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3868a6?logo=python&logoColor=white)](https://github.com/adityaprasad-01/runDelta/blob/main/pyproject.toml)
+[![Windows, macOS and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-5651b4)](https://github.com/adityaprasad-01/runDelta/blob/main/.github/workflows/tests.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-147c67)](https://github.com/adityaprasad-01/runDelta/blob/main/LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-147c67)](https://github.com/adityaprasad-01/runDelta/blob/main/CONTRIBUTING.md)
 
 **Did your code get faster? Did the output change?** Record a command, edit your code and run it again. runDelta compares time, memory, terminal output, files and custom metrics in your terminal or an offline HTML report.
 
 Install [`rundelta-cli` from PyPI](https://pypi.org/project/rundelta-cli/) with Python 3.10 or newer.
 
 ```sh
-python -m pip install rundelta-cli
+python -m pip install --upgrade rundelta-cli
+rundelta --version
 ```
 
 ## Quick start
@@ -22,24 +23,24 @@ Try a comparison in an empty directory. These two commands use only Python and r
 
 ```sh
 rundelta record -- python -c "print(1)"
-rundelta compare --html report.html -- python -c "print(2)"
+rundelta compare --html report.html --markdown summary.md -- python -c "print(2)"
 ```
 
-Open `report.html` to see the change from `1` to `2` in standard output. Run `rundelta --help` for all commands or `rundelta --version` to check the installed version.
+Open `report.html` to see the change from `1` to `2` in standard output. Use `summary.md` to share the measurements in a pull request. Run `rundelta history --limit 2` to find the IDs of both runs.
 
-[Orders demo](#try-it-with-the-included-example) · [Commands](#everyday-workflow) · [Automated checks](#automated-checks) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Orders demo](#try-it-with-the-included-example) · [Commands](#everyday-workflow) · [Automated checks](#automated-checks) · [Roadmap](https://github.com/adityaprasad-01/runDelta/blob/main/ROADMAP.md) · [Changelog](https://github.com/adityaprasad-01/runDelta/blob/main/CHANGELOG.md) · [Contributing](https://github.com/adityaprasad-01/runDelta/blob/main/CONTRIBUTING.md)
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview.png">
-  <img src="docs/demo.gif" alt="runDelta records a baseline, compares a second implementation and shows that both produced identical CSV files. Wall time fell from 0.558 to 0.168 seconds in this run." width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/adityaprasad-01/runDelta/main/docs/preview.png">
+  <img src="https://raw.githubusercontent.com/adityaprasad-01/runDelta/main/docs/demo.gif" alt="runDelta records a baseline, compares a second implementation and shows that both produced identical CSV files. Wall time fell from 0.558 to 0.168 seconds in this run." width="100%">
 </picture>
 
-The [orders demo](examples/orders.py) counts 120,000 orders for 300 customers. Switching to Python's `Counter` cut the work from **300 passes to one**. The progress message changed, but `totals.csv` matched byte for byte. Timings reflect a single run on one machine.
+The [orders demo](https://github.com/adityaprasad-01/runDelta/blob/main/examples/orders.py) counts 120,000 orders for 300 customers. Switching to Python's `Counter` cut the work from **300 passes to one**. The progress message changed, but `totals.csv` matched byte for byte. Timings reflect a single run on one machine.
 
 <details>
 <summary>View the HTML report screenshot</summary>
 
-![runDelta report with before-and-after measurements and the stdout diff](docs/preview.png)
+![runDelta report with before-and-after measurements and the stdout diff](https://raw.githubusercontent.com/adityaprasad-01/runDelta/main/docs/preview.png)
 
 </details>
 
@@ -140,6 +141,8 @@ again and it should still pass.
 | Invalid arguments, missing baseline or incomplete capture | 2 |
 | Program exits with an error during record or compare | Program exit code takes precedence over checks |
 
+## Markdown summaries
+
 For a pull request, write a compact Markdown summary instead of sharing command arguments
 or captured output. It lists the numeric measurements (including custom metric names and
 values) and counts changed outputs, files and exit codes. Review the metric names and values
@@ -151,7 +154,7 @@ rundelta compare --markdown summary.md --fail-on-change
 rundelta diff 1 2 --markdown summary.md
 ```
 
-A failing check still writes the summary. Both checks also work with `diff`. Without checks, a read-only diff of two complete snapshots returns success even if the original commands failed.
+A failing check still writes the summary. Both `--fail-on-change` and `--max-slowdown` also work with `diff`. Without checks, a read-only diff of two complete snapshots returns success even if the original commands failed.
 
 ## Storage and measurement limits
 
@@ -170,8 +173,8 @@ python -m pip install -e .
 python -m unittest discover -v
 ```
 
-The [implementation plan](docs/PLAN.md) explains the workflow and component boundaries. GitHub Actions runs the tests and example on Windows, macOS and Linux. The only runtime dependency is psutil.
+The [implementation plan](https://github.com/adityaprasad-01/runDelta/blob/main/docs/PLAN.md) explains the workflow and component boundaries. GitHub Actions runs the tests and example on Windows, macOS and Linux. The only runtime dependency is psutil.
 
 ## Community
 
-Start with the [contributor guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). For sensitive issues, follow the [security policy](SECURITY.md).
+Start with the [contributor guide](https://github.com/adityaprasad-01/runDelta/blob/main/CONTRIBUTING.md) and [code of conduct](https://github.com/adityaprasad-01/runDelta/blob/main/CODE_OF_CONDUCT.md). For sensitive issues, follow the [security policy](https://github.com/adityaprasad-01/runDelta/blob/main/SECURITY.md).
